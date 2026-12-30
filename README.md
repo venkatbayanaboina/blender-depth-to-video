@@ -1,8 +1,23 @@
 # Text + Blender depth map → video
 
-Can a 22-billion-parameter video model be made small enough for a modest GPU, and still follow a Blender scene and speak with matching lips?
+**Shrinking LTX-2.5 for scene-controlled talking video: experiments, results and failures**
 
-This project shrinks [LTX-2.5](https://github.com/Lightricks/LTX-2), connects it to depth maps exported from Blender, and adds lip sync. This page reports what we tried, what worked, **what failed**, and what we learned.
+## Abstract
+
+Large video models need powerful GPUs, and text alone gives little control over where things are and how they move. We study whether [LTX-2.5](https://github.com/Lightricks/LTX-2), a 22-billion-parameter model for video and sound, can be made smaller, follow a Blender scene, and still show a person speaking with matching lips.
+
+We find that 30% of its parameters only handle sound. Removing them cuts the model file from 12.0 to 8.7 GB and peak GPU memory by 25%, with no visible loss in the three clips we compared. Removing whole blocks of the network works far less well: damage is visible at 8 of 48 blocks, and the picture collapses at 12. We also find that ranking blocks one at a time gives a misleading picture of which ones can go together.
+
+With an existing depth add-on and a separate lip-sync step, the smaller model turns a simple Blender scene, a text prompt and a voice recording into a talking video, using at most 9.74 GB of GPU memory. No training was needed. We also report what failed, because it may save others time.
+
+**What this project offers**
+
+- A tool that removes the audio part of LTX-2.5 and leaves the video weights untouched
+- A measured ranking of all 48 blocks, with clips showing what happens when they are removed
+- A Blender exporter and one notebook that go from a 3D scene to a finished talking video
+- The raw results, the script that draws every graph, and a list of everything that went wrong
+
+*This is an independent project with small tests. It is not peer-reviewed, and it is not connected to Lightricks, ByteDance or the makers of the other models used.*
 
 **For education and research only, not for commercial use.** See [licences and permitted use](#licences-and-permitted-use).
 
@@ -12,7 +27,7 @@ This project shrinks [LTX-2.5](https://github.com/Lightricks/LTX-2), connects it
 
 **Watch:** [talking video, depth strength 0.7](out/talking_results/talking_depth70_final.mp4) · [talking video, depth strength 1.0](out/talking_results/talking_depth100_final.mp4)
 
-## Summary
+## Key results
 
 | Question | Answer |
 |---|---|
