@@ -231,6 +231,7 @@ blender -b --factory-startup --python blender/make_talking_scene.py -- scenes/ta
 | `notebooks/03_rank_blocks.ipynb` | Experiment 3 |
 | `notebooks/04_depth_to_video.ipynb` | Experiment 4: Blender depth + text → video |
 | `notebooks/05_talking_video.ipynb` | Experiment 5: Blender depth + text + voice → talking video |
+| `notebooks/06_upload_model.ipynb` | Makes the 8.7 GB model and puts it on your own Hugging Face page |
 | `blender/` | Exports depth maps and builds the test scenes |
 | `tools/` | Audio removal, model loader, depth control, block ranking and lip sync |
 | `docs/` | Measured results, graphs and pictures for this page |
