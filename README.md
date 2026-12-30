@@ -250,5 +250,5 @@ This table is a summary, not legal advice. The full licences are what count, and
 **Using it responsibly**
 
 - **No model files are stored in this repository.** The notebooks download them from their owners.
-- **The videos and pictures of people here are AI-generated.** Say so when you share them.
+- **The videos and pictures of people here are AI-generated.** They carry no hidden AI mark (LTX's marking tool is optional and we did not use it), so say so whenever you share them.
 - **Use a real person's face or voice only with their permission.**
