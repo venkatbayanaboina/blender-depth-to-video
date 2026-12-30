@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+
+# Result folders downloaded from Google Drive (large)
+/ltx_*.zip
+
+# Rebuilt by the scripts in blender/
+/scenes/
+/out/*
+!/out/demo_ltx.zip
+!/out/talking.zip
+!/out/talking_results/
+
+# Never upload these
+.env
+*.safetensors
+*.gguf
+*.pt
