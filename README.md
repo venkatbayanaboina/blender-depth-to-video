@@ -4,6 +4,8 @@ Can a 22-billion-parameter video model be made small enough for a modest GPU, an
 
 This project shrinks [LTX-2.5](https://github.com/Lightricks/LTX-2), connects it to depth maps exported from Blender, and adds lip sync. This page reports what we tried, what worked, **what failed**, and what we learned.
 
+**For education and research only, not for commercial use.** See [licences and permitted use](#licences-and-permitted-use).
+
 ![Blender depth, video before lip sync, video after lip sync](docs/images/talking.jpg)
 
 *Left: depth map from Blender. Middle: generated video. Right: after lip sync. AI-generated; not a real person.*
@@ -20,7 +22,7 @@ This project shrinks [LTX-2.5](https://github.com/Lightricks/LTX-2), connects it
 | Can it talk without its audio part? | **Yes, with a separate lip-sync step** that needs 6.91 GB. |
 | Does it fit on an 8 GB GPU? | **Not yet.** The full system peaks at 9.74 GB. |
 
-**Contents:** [How it works](#how-it-works) · [What we tried](#what-we-tried) · [Setup](#experiment-setup) · [1. Audio](#experiment-1-remove-the-audio-part) · [2. Memory crash](#experiment-2-fix-the-memory-crash) · [3. Blocks](#experiment-3-remove-blocks) · [4. Depth](#experiment-4-follow-a-blender-scene) · [5. Lips](#experiment-5-match-the-lips) · [Failures](#everything-that-went-wrong) · [Limits](#limits) · [Run it](#run-it-yourself)
+**Contents:** [How it works](#how-it-works) · [What we tried](#what-we-tried) · [Setup](#experiment-setup) · [1. Audio](#experiment-1-remove-the-audio-part) · [2. Memory crash](#experiment-2-fix-the-memory-crash) · [3. Blocks](#experiment-3-remove-blocks) · [4. Depth](#experiment-4-follow-a-blender-scene) · [5. Lips](#experiment-5-match-the-lips) · [Failures](#everything-that-went-wrong) · [Limits](#limits) · [Run it](#run-it-yourself) · [Licences](#licences-and-permitted-use)
 
 ## How it works
 
@@ -220,11 +222,33 @@ blender -b --factory-startup --python blender/make_talking_scene.py -- scenes/ta
 
 Each notebook contains its own copy of the tools it uses and downloads the models it needs. No model files are stored here.
 
-## Licences of the parts it uses
+## Licences and permitted use
 
-- **LTX-2.5 and its depth add-on:** LTX-2.x Community License.
-- **LatentSync 1.5:** code Apache 2.0, model OpenRAIL++.
-- **InsightFace's face finder models** (used for lip sync): non-commercial research only.
-- `voice/hello.wav` was made with a macOS system voice, for testing only.
+> **This project is for education and research only. It is not for commercial use.**
+> Please do not sell it, or use its code or videos in a paid product or service.
 
-Use a real person's face or voice only with their permission.
+We did not make the models below. Each one belongs to its owners and keeps its own licence, which you accept when you use it. Our educational purpose does not replace those licences.
+
+| What we use | What for | Licence | Commercial use under its own licence |
+|---|---|---|---|
+| [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) by Lightricks | Makes the video | [LTX-2.x Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x) | Paid licence needed for companies with $10 million or more in yearly revenue |
+| [Compressed LTX-2.5](https://huggingface.co/unsloth/LTX-2.5-GGUF) by Unsloth | The smaller file we start from | [LTX-2.x Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x) | Same as LTX-2.5 |
+| [Depth add-on](https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Union-Control) by Lightricks | Follows the Blender depth map | [LTX-2 Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2) | Paid licence needed for companies with $10 million or more in yearly revenue |
+| Text encoder (Google's Gemma 4 12B, adapted by Lightricks) | Reads the prompt | Comes with LTX-2.5, under its licence. Google's original is Apache 2.0 | Same as LTX-2.5 |
+| [LTX-2 code](https://github.com/Lightricks/LTX-2) by Lightricks | Runs the video model | [Apache 2.0](https://github.com/Lightricks/LTX-2/blob/main/LICENSE) | Allowed |
+| [LatentSync code](https://github.com/bytedance/LatentSync) by ByteDance | Lip sync | [Apache 2.0](https://github.com/bytedance/LatentSync/blob/main/LICENSE) | Allowed |
+| [LatentSync 1.5 model](https://huggingface.co/ByteDance/LatentSync-1.5) by ByteDance | Lip sync | OpenRAIL++ | Allowed, with rules against harmful use |
+| [InsightFace models](https://github.com/deepinsight/insightface#license) | Find the face for lip sync | Non-commercial research only (its code is MIT) | **Not allowed** |
+| [Whisper](https://github.com/openai/whisper) by OpenAI | Listens to the voice for lip sync | [MIT](https://github.com/openai/whisper/blob/main/LICENSE) | Allowed |
+| [Image decoder](https://huggingface.co/stabilityai/sd-vae-ft-mse) by Stability AI | Draws the mouth area for lip sync | MIT | Allowed |
+| [DeepCache](https://github.com/horseee/DeepCache) | Makes lip sync faster | [Apache 2.0](https://github.com/horseee/DeepCache/blob/master/LICENSE) | Allowed |
+| [Wan2.1-VACE-1.3B](https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B-diffusers) by Wan-AI | Notebook 01 only | Apache 2.0 | Allowed |
+| macOS system voice by Apple | The test voice, `voice/hello.wav` | Apple's macOS licence | **Not allowed** (personal, non-commercial use only) |
+
+This table is a summary, not legal advice. The full licences are what count, and they also list harmful uses that are not allowed.
+
+**Using it responsibly**
+
+- **No model files are stored in this repository.** The notebooks download them from their owners.
+- **The videos and pictures of people here are AI-generated.** Say so when you share them.
+- **Use a real person's face or voice only with their permission.**
