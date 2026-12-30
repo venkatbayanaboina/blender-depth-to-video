@@ -1,0 +1,86 @@
+{
+  "text encoder": {
+    "seconds": 793,
+    "peak_gpu_gb": 8.29
+  },
+  "ranking / talking": {
+    "seconds": 557,
+    "peak_gpu_gb": 9.51
+  },
+  "ranking / car": {
+    "seconds": 574,
+    "peak_gpu_gb": 9.51
+  },
+  "ranking / walking": {
+    "seconds": 574,
+    "peak_gpu_gb": 9.51
+  },
+  "ranking / dog": {
+    "seconds": 575,
+    "peak_gpu_gb": 9.51
+  },
+  "ranking / mountains": {
+    "seconds": 572,
+    "peak_gpu_gb": 9.51
+  },
+  "ranking / robot": {
+    "seconds": 576,
+    "peak_gpu_gb": 9.51
+  },
+  "talking / 0 removed": {
+    "gpu_gb": 8.16,
+    "seconds": 442,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 2.66,
+    "motion": 1.16
+  },
+  "talking / 4 removed": {
+    "gpu_gb": 7.57,
+    "seconds": 403,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 2.6,
+    "motion": 1.35
+  },
+  "talking / 8 removed": {
+    "gpu_gb": 6.95,
+    "seconds": 365,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 3.69,
+    "motion": 0.63
+  },
+  "talking / 12 removed": {
+    "gpu_gb": 6.3,
+    "seconds": 329,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 2.57,
+    "motion": 0.42
+  },
+  "walking / 0 removed": {
+    "gpu_gb": 8.16,
+    "seconds": 438,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 12.95,
+    "motion": 4.67
+  },
+  "walking / 4 removed": {
+    "gpu_gb": 7.57,
+    "seconds": 402,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 15.75,
+    "motion": 5.26
+  },
+  "walking / 8 removed": {
+    "gpu_gb": 6.95,
+    "seconds": 370,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 22.98,
+    "motion": 6.11
+  },
+  "walking / 12 removed": {
+    "gpu_gb": 6.3,
+    "seconds": 329,
+    "peak_gpu_gb": 8.88,
+    "sharpness": 19.12,
+    "motion": 4.78
+  }
+}

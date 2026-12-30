@@ -1,0 +1,57 @@
+{
+  "text encoder": {
+    "seconds": 399,
+    "peak_gpu_gb": 8.29
+  },
+  "original model": {
+    "file_gb": 12.0,
+    "gpu_gb": 11.31
+  },
+  "talking / original": {
+    "seconds": 553,
+    "peak_gpu_gb": 12.55,
+    "sharpness": 1.91,
+    "motion": 0.74
+  },
+  "car / original": {
+    "seconds": 557,
+    "peak_gpu_gb": 12.55,
+    "sharpness": 5.99,
+    "motion": 2.16
+  },
+  "walking / original": {
+    "seconds": 558,
+    "peak_gpu_gb": 12.55,
+    "sharpness": 12.53,
+    "motion": 4.67
+  },
+  "talking / original_sound_off": {
+    "seconds": 481,
+    "peak_gpu_gb": 12.53
+  },
+  "smaller model": {
+    "file_gb": 8.7,
+    "gpu_gb": 8.16
+  },
+  "talking / smaller": {
+    "seconds": 485,
+    "peak_gpu_gb": 9.38,
+    "sharpness": 2.66,
+    "motion": 1.16
+  },
+  "car / smaller": {
+    "seconds": 484,
+    "peak_gpu_gb": 9.38,
+    "sharpness": 5.86,
+    "motion": 2.31
+  },
+  "walking / smaller": {
+    "seconds": 483,
+    "peak_gpu_gb": 9.38,
+    "sharpness": 12.95,
+    "motion": 4.67
+  },
+  "check: smaller vs original with sound off": {
+    "relative_difference": 0.0
+  }
+}

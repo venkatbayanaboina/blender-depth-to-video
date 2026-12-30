@@ -1,0 +1,20 @@
+{
+  "text encoder": {
+    "seconds": 136,
+    "peak_gpu_gb": 8.28
+  },
+  "talking_evening_depth100_80f60b": {
+    "strength": 1.0,
+    "video_seconds": 678,
+    "video_peak_gpu_gb": 9.74,
+    "lip_sync_seconds": 159,
+    "lip_sync_peak_gpu_gb": 6.91
+  },
+  "talking_evening_depth70_89a3e4": {
+    "strength": 0.7,
+    "video_seconds": 676,
+    "video_peak_gpu_gb": 9.74,
+    "lip_sync_seconds": 130,
+    "lip_sync_peak_gpu_gb": 6.91
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "text encoder": {
+    "seconds": 269,
+    "peak_gpu_gb": 8.29
+  },
+  "depth guide": {
+    "peak_gpu_gb": 3.28
+  },
+  "demo_ltx_sunset_fe1a57": {
+    "prompt": "A red vintage car drives down a narrow city street between tall brick buildings at golden hour, wet asphalt with warm reflections, glowing windows, realistic, cinematic, highly detailed.",
+    "seconds": 656,
+    "peak_gpu_gb": 9.74
+  },
+  "demo_ltx_snow_40cceb": {
+    "prompt": "A dark green car drives down a snowy street between old stone buildings at night, falling snow, warm street lamps, tyre tracks in the snow, realistic, cinematic, highly detailed.",
+    "seconds": 657,
+    "peak_gpu_gb": 9.74
+  }
+}
