@@ -12,6 +12,7 @@ With an existing depth add-on and a separate lip-sync step, the smaller model tu
 
 **What this project offers**
 
+- The smaller model itself, [ready to download from Hugging Face](https://huggingface.co/venkatnani2750/LTX-2.5-video-only-GGUF)
 - A tool that removes the audio part of LTX-2.5 and leaves the video weights untouched
 - A measured ranking of all 48 blocks, with clips showing what happens when they are removed
 - A Blender exporter and one notebook that go from a 3D scene to a finished talking video
@@ -24,6 +25,8 @@ With an existing depth add-on and a separate lip-sync step, the smaller model tu
 ![Blender depth, video before lip sync, video after lip sync](docs/images/talking.jpg)
 
 *Left: depth map from Blender. Middle: generated video. Right: after lip sync. AI-generated; not a real person.*
+
+**Download the model:** [LTX-2.5-video-only-GGUF on Hugging Face](https://huggingface.co/venkatnani2750/LTX-2.5-video-only-GGUF) (8.7 GB)
 
 **Watch:** [talking video, depth strength 0.7](out/talking_results/talking_depth70_final.mp4) · [talking video, depth strength 1.0](out/talking_results/talking_depth100_final.mp4)
 
@@ -197,6 +200,16 @@ No block is free. Even the least important one changes the answer by about 17%.
 
 ## Run it yourself
 
+**Get the model**
+
+Notebooks 04 and 05 download it for you. To get the file on its own:
+
+```python
+from huggingface_hub import hf_hub_download
+
+path = hf_hub_download("venkatnani2750/LTX-2.5-video-only-GGUF", "ltx-2.5-video-only-UD-Q3_K_XL.gguf")
+```
+
 **Make the talking video**
 
 1. Open [notebooks/05_talking_video.ipynb](notebooks/05_talking_video.ipynb) in Colab.
@@ -236,19 +249,20 @@ blender -b --factory-startup --python blender/make_talking_scene.py -- scenes/ta
 | `tools/` | Audio removal, model loader, depth control, block ranking and lip sync |
 | `docs/` | Measured results, graphs and pictures for this page |
 
-Each notebook contains its own copy of the tools it uses and downloads the models it needs. No model files are stored here.
+Each notebook contains its own copy of the tools it uses and downloads the models it needs. No model files are stored here: our smaller model is on [Hugging Face](https://huggingface.co/venkatnani2750/LTX-2.5-video-only-GGUF).
 
 ## Licences and permitted use
 
 > **This project is for education and research only. It is not for commercial use.**
 > Please do not sell it, or use its code or videos in a paid product or service.
 
-We did not make the models below. Each one belongs to its owners and keeps its own licence, which you accept when you use it. Our educational purpose does not replace those licences.
+We did not train any of the models below. Each one belongs to its owners and keeps its own licence, which you accept when you use it. Our video-only version is a changed copy of LTX-2.5, so it keeps LTX's licence too. Our educational purpose does not replace those licences.
 
 | What we use | What for | Licence | Commercial use under its own licence |
 |---|---|---|---|
 | [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) by Lightricks | Makes the video | [LTX-2.x Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x) | Paid licence needed for companies with $10 million or more in yearly revenue |
 | [Compressed LTX-2.5](https://huggingface.co/unsloth/LTX-2.5-GGUF) by Unsloth | The smaller file we start from | [LTX-2.x Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x) | Same as LTX-2.5 |
+| [Our video-only version](https://huggingface.co/venkatnani2750/LTX-2.5-video-only-GGUF) | The 8.7 GB file with the audio part removed | [LTX-2.x Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x) | Same as LTX-2.5 |
 | [Depth add-on](https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Union-Control) by Lightricks | Follows the Blender depth map | [LTX-2 Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2) | Paid licence needed for companies with $10 million or more in yearly revenue |
 | Text encoder (Google's Gemma 4 12B, adapted by Lightricks) | Reads the prompt | Comes with LTX-2.5, under its licence. Google's original is Apache 2.0 | Same as LTX-2.5 |
 | [LTX-2 code](https://github.com/Lightricks/LTX-2) by Lightricks | Runs the video model | [Apache 2.0](https://github.com/Lightricks/LTX-2/blob/main/LICENSE) | Allowed |
@@ -265,6 +279,6 @@ This table is a summary, not legal advice. The full licences are what count, and
 
 **Using it responsibly**
 
-- **No model files are stored in this repository.** The notebooks download them from their owners.
+- **No model files are stored in this repository.** The notebooks download our smaller model from [our Hugging Face page](https://huggingface.co/venkatnani2750/LTX-2.5-video-only-GGUF) and the others from their owners.
 - **The videos and pictures of people here are AI-generated.** They carry no hidden AI mark (LTX's marking tool is optional and we did not use it), so say so whenever you share them.
 - **Use a real person's face or voice only with their permission.**
