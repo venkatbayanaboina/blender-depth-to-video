@@ -1,0 +1,7 @@
+# gradio, spaces and torch come with the Space, so they are not listed here.
+# LTX's own code, fixed to the version this project was written for
+ltx-core @ git+https://github.com/Lightricks/LTX-2.git@c3a7efb18256cba2d76cc32f5b47811d7c9ad642#subdirectory=packages/ltx-core
+ltx-pipelines @ git+https://github.com/Lightricks/LTX-2.git@c3a7efb18256cba2d76cc32f5b47811d7c9ad642#subdirectory=packages/ltx-pipelines
+transformers==5.14.1
+diffusers==0.44.0
+gguf
